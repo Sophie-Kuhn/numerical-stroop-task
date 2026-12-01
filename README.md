@@ -1,5 +1,6 @@
 # numerical-stroop-task
 final group project for Experimental Approach course in CogSUP M1
+group members: Marion Crovisier-Landau, Joya Fadel, Sophie Kuhn, Murad Mastrouk
 
 # Aim and questions of the paper
 psychological construct studied: control/inhibition of automatic processing
