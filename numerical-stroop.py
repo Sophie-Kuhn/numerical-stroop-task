@@ -32,7 +32,13 @@ fixcross = xpy.stimuli.FixCross(
     line_width=config.LINE_WIDTH_CROSS, 
     colour=config.FOREGROUND_COLOR
     )
-fixcross_screen = xpy.stimuli.BlankScreen(colour=config.BACKGROUND_COLOR)
+fixcross_screen = xpy.stimuli.BlankScreen(
+    colour=config.BACKGROUND_COLOR
+    )
+
+intertrial_screen =xpy.stimuli.BlankScreen(
+    colour=config.BACKGROUND_COLOR
+    )
 
 instructions = xpy.stimuli.TextScreen(
     heading="Numerical stroop", 
@@ -80,6 +86,8 @@ exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
 # Response collection
 
 # Intertrial interval
+intertrial_screen.present()
+exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS )
 
 # Data saving
 
