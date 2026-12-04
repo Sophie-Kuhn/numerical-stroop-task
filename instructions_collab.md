@@ -1,6 +1,6 @@
 # STEP ONE : CLONE (every member does it once)
 in the Terminal : 
-git clone https://github.com/USERNAME/numerical-stroop-task.git
+git clone https://github.com/Sophie-Kuhn/numerical-stroop-task.git
 cd numerical-stroop-task
 
 # DAILY WORKFLOW
