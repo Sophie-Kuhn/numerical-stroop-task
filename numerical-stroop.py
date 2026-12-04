@@ -22,6 +22,96 @@ exp.data_variable_names = [
     ]
 xpy.control.initialize(exp)
 
+#---------------------------------------------
+# VALUE GENERATION FOR THE STIMULI # MIGHT NEED TO MOVE DPND ON INIT
+#---------------------------------------------
+# Generate the dictionary from the config parameters
+#num pair and physical pair
+# stimulus pool init
+stimulus_pool = {
+    "congruent": [],
+    "incongruent": [],
+    "neutral_physical": [],
+    "neutral_numerical": []
+    }
+
+# create congruent
+for distance in (1, 2, 5):
+    for num in config.num_pairs[distance]:
+        for phys in config.phys_pairs[distance]:
+
+            stimulus_pool["congruent"].append({
+                "numbers": num,
+                "fonts": phys,
+                "distance": distance
+            })
+
+            stimulus_pool["congruent"].append({
+                "numbers": num[::-1],
+                "fonts": phys[::-1],
+                "distance": distance
+            })
+#create incongruent
+for distance in (1, 2, 5):
+    for num in config.num_pairs[distance]:
+        for phys in config.phys_pairs[distance]:
+
+            stimulus_pool["incongruent"].append({
+                "numbers": num,
+                "fonts": phys[::-1],
+                "numerical_distance": distance,
+                "physical_distance": distance,
+                "congruency": "incongruent"
+            })
+
+            stimulus_pool["incongruent"].append({
+                "numbers": num[::-1],
+                "fonts": phys,
+                "numerical_distance": distance,
+                "physical_distance": distance,
+                "congruency": "incongruent"
+            })
+#neutral physical generation
+for distance in (1, 2, 5):
+    for num in config.num_pairs[0]:
+        for phys in config.phys_pairs[distance]:
+
+            stimulus_pool["neutral_physical"].append({
+                "numbers": num,
+                "fonts": phys,
+                "numerical_distance": 0,
+                "physical_distance": distance,
+                "congruency": "neutral_physical"
+            })
+
+            stimulus_pool["neutral_physical"].append({
+                "numbers": num,
+                "fonts": phys[::-1],
+                "numerical_distance": 0,
+                "physical_distance": distance,
+                "congruency": "neutral_physical"
+            })
+# neutral numerical
+for distance in (1, 2, 5):
+    for num in num_pairs[distance]:
+        for phys in phys_pairs[0]:
+
+            stimulus_pool["neutral_numerical"].append({
+                "numbers": num,
+                "fonts": phys,
+                "numerical_distance": distance,
+                "physical_distance": 0,
+                "congruency": "neutral_numerical"
+            })
+
+            stimulus_pool["neutral_numerical"].append({
+                "numbers": num[::-1],
+                "fonts": phys,
+                "numerical_distance": distance,
+                "physical_distance": 0,
+                "congruency": "neutral_numerical"
+            })
+
 # ---------------------------------------------
 # STIMULI
 # ---------------------------------------------
