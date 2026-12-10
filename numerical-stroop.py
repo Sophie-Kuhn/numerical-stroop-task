@@ -1,5 +1,6 @@
 import expyriment as xpy
 import config
+import random
 
 # ---------------------------------------------
 # EXPERIMENT INITIALIZATION
@@ -135,17 +136,13 @@ intertrial_screen =xpy.stimuli.BlankScreen(
     colour=config.BACKGROUND_COLOR
     )
 
-instructions = xpy.stimuli.TextScreen(
-    heading="Numerical stroop", 
-    text="Keep your eyes on the central cross.\n\nWhich one is the bigger ?\n\nLEFT = F \nRIGHT = J\n\nPress SPACE to start."
-    )
 
 end_screen = xpy.stimuli.BlankScreen(
     colour=config.BACKGROUND_COLOR
     )
 
 # Fixation on stimulus and text screens
-for screen in [fixcross_screen, instructions]:# have to add the names of differents screen
+for screen in [fixcross_screen]:# have to add the names of differents screen
     fixcross.plot(screen)
 
 # Preloading
@@ -158,7 +155,22 @@ for stimulus in [fixcross]: # have to add the names of differents stim
 # BLOCK CONSTRUCTION
 # ---------------------------------------------
 
+def build_block(pool, task, proportion):
+    counts = config.BLOCK_COUNTS[proportion]
+    neutral_key = "neutral_physical" if task == "physical" else "neutral_numerical"
+    
+    trials = (
+        random.sample(pool["congruent"], counts["congruent"])
+        + random.sample(pool["incongruent"], counts["incongruent"])
+        + random.sample(pool[neutral_key], counts["neutral"])
+    )
 
+    random.shuffle(trials)
+    return trials
+
+def correct_response(trial, task):
+    values = trial["numbers"] if task == "numerical" else trial["fonts"]
+    return "F" if values[0] > values[1] else "J"
 
 
 # ---------------------------------------------
@@ -167,6 +179,21 @@ for stimulus in [fixcross]: # have to add the names of differents stim
 
 xpy.control.start(skip_ready_screen=True)
 
+# Task assignment from participant number
+task = config.task_for_subject(exp.subject)
+question = ("Which number is PHYSICALLY bigger?" if task == "physical"
+            else "Which number is NUMERICALLY bigger?")
+
+instructions = xpy.stimuli.TextScreen(
+    heading="Instructions",
+     text=(f"{question}\n\n"
+          "Press F if the bigger one is on the LEFT\n"
+          "Press J if the bigger one is on the RIGHT\n\n"
+          "Respond as quickly and accurately as possible.\n\n"
+          "Press SPACE to start."),
+    text_colour=config.FOREGROUND_COLOR, 
+    background_colour=config.BACKGROUND_COLOR
+    )
 # Counterbalancing
 
 # Instructions

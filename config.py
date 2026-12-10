@@ -32,13 +32,12 @@ phys_pairs = {
     5: [(40,56), (44,60), (48,67), (52,76)]
     }
 
-# explicit lists of distances (including reversed pairs)
-NUMERICAL_LIST_DISTANCE_0 = [[1,1], [2,2], [3,3], [4, 4], [6,6], [7,7], [8,8], [9,9]]
-NUMERICAL_LIST_DISTANCE_1 = [[1,2], [3,4], [6,7], [8, 9], [2,1], [4,3], [7,6], [9,8]]
-NUMERICAL_LIST_DISTANCE_2 = [[1,3], [2,4], [6,8], [7, 9], [3,1], [4,2], [8,6], [9,7]]
-NUMERICAL_LIST_DISTANCE_5 = [[1,6], [2,7], [3,8], [4, 9], [6,1], [7,2], [8,3], [9,4]]
+# Task is derived from the participant number: odd -> physical, even -> numerical
+def task_for_subject(subject_id):
+    return "physical" if subject_id % 2 == 1 else "numerical"
 
-FONT_SIZE_LIST_DISTANCE_0 = [[40,40], [44,44], [48,48], [52,52], [56,56],[60,60], [67,67],[76,76]]
-FONT_SIZE_LIST_DISTANCE_1 = [[40,44], [48,52], [56,60], [67,76], [44,40],[52,48], [60,56],[76,67]]
-FONT_SIZE_LIST_DISTANCE_2 = [[40,48], [44,52], [56,67], [60,76], [48,40],[52,44], [67,56],[76,60]]
-FONT_SIZE_LIST_DISTANCE_5 = [[40,56], [44,60], [48,67], [52,76], [56,40],[60,44], [67,48],[76,52]]
+# Number of trials of conditions in each block
+BLOCK_COUNTS = {
+    "N25": {"congruent": 96, "incongruent": 96, "neutral": 64},
+    "N75": {"congruent": 32, "incongruent": 32, "neutral": 192},
+}
