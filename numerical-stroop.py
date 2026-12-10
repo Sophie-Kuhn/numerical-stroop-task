@@ -178,6 +178,18 @@ def correct_response(trial, task):
     values = trial["numbers"] if task == "numerical" else trial["fonts"]
     return "F" if values[0] > values[1] else "J"
 
+def make_stimulus_screen(trial):
+    screen = xpy.stimuli.BlankScreen(colour=config.BACKGROUND_COLOR)
+    xs = (-config.DIGIT_OFFSET_PX, config.DIGIT_OFFSET_PX)
+    for digit, size, x in zip(trial["numbers"], trial["fonts"], xs):
+        stim = xpy.stimuli.TextLine(
+            text=str(digit), 
+            text_size=size, 
+            text_colour=config.FOREGROUND_COLOR,
+            position=(x, 0)
+            )
+        stim.plot(screen)
+    return screen
 
 # ---------------------------------------------
 # EXPERIMENT START 
@@ -206,6 +218,13 @@ instructions = xpy.stimuli.TextScreen(
 instructions.present()
 exp.keyboard.wait(xpy.misc.constants.K_SPACE)  # attend la touche espace
 
+block = build_block(stimulus_pool, task, "N25")
+trial = block[0]
+print(trial)
+
+screen = make_stimulus_screen(trial)
+screen.present()
+exp.clock.wait(3000)
 
 # Trial presentation
 fixcross_screen.present()

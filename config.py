@@ -8,6 +8,8 @@ MAX_RESPONSE_TIME_MS = 2000
 
 CROSS_SIZE = (20, 20)
 LINE_WIDTH_CROSS = 4
+DIGIT_OFFSET_PX = 100   # distance of each digit from the screen centre
+
 
 PHYSICAL_SIZES = [40, 44, 48, 52, 56, 60, 67, 76]
 NUMERICAL_VALUES = [1, 2, 3, 4, 6, 7, 8, 9] # we may want to tuple this later
