@@ -43,14 +43,19 @@ for distance in (1, 2, 5):
             stimulus_pool["congruent"].append({
                 "numbers": num,
                 "fonts": phys,
-                "distance": distance
+                "numerical_distance": distance,
+                "physical_distance": distance,
+                "congruency": "congruent",
             })
 
             stimulus_pool["congruent"].append({
                 "numbers": num[::-1],
                 "fonts": phys[::-1],
-                "distance": distance
+                "numerical_distance": distance,
+                "physical_distance": distance,
+                "congruency": "congruent",
             })
+            
 #create incongruent
 for distance in (1, 2, 5):
     for num in config.num_pairs[distance]:
