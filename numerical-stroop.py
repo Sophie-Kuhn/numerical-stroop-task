@@ -12,15 +12,21 @@ exp = xpy.design.Experiment(
     )
 
 exp.data_variable_names = [
-    "condition", 
-    "trial", 
-    "isi_ms", 
-    "frame_ms", 
-    "response", 
-    "group_response", 
-    "key", 
-    "rt_ms"
+    "subject_id", 
+    "task",
+    "trial",
+    "left_number",
+    "right_number",
+    "left_font_size",
+    "right_font_size",
+    "congruency",
+    "numerical_distance",
+    "physical_distance",
+    "response",
+    "correct_response",
+    "response_time_ms"
     ]
+
 xpy.control.initialize(exp)
 
 #---------------------------------------------
