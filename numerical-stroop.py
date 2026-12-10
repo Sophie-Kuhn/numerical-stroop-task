@@ -87,7 +87,7 @@ for distance in (1, 2, 5):
                 "fonts": phys,
                 "numerical_distance": 0,
                 "physical_distance": distance,
-                "congruency": "neutral_physical"
+                "congruency": "neutral" # just keeping neutral and not neutral_physical or neutral_numerical for the data saving
             })
 
             stimulus_pool["neutral_physical"].append({
@@ -95,7 +95,7 @@ for distance in (1, 2, 5):
                 "fonts": phys[::-1],
                 "numerical_distance": 0,
                 "physical_distance": distance,
-                "congruency": "neutral_physical"
+                "congruency": "neutral"
             })
 # neutral numerical
 for distance in (1, 2, 5):
@@ -107,7 +107,7 @@ for distance in (1, 2, 5):
                 "fonts": phys,
                 "numerical_distance": distance,
                 "physical_distance": 0,
-                "congruency": "neutral_numerical"
+                "congruency": "neutral"
             })
 
             stimulus_pool["neutral_numerical"].append({
@@ -115,7 +115,7 @@ for distance in (1, 2, 5):
                 "fonts": phys,
                 "numerical_distance": distance,
                 "physical_distance": 0,
-                "congruency": "neutral_numerical"
+                "congruency": "neutral"
             })
 
 # ---------------------------------------------
@@ -164,7 +164,7 @@ def build_block(pool, task, proportion):
         + random.sample(pool["incongruent"], counts["incongruent"])
         + random.sample(pool[neutral_key], counts["neutral"])
     )
-
+    trials = [dict(t) for t in trials]   # copies, so the pool isn't modified
     random.shuffle(trials)
     return trials
 
