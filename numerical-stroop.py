@@ -93,8 +93,8 @@ for distance in (1, 2, 5):
             })
 # neutral numerical
 for distance in (1, 2, 5):
-    for num in num_pairs[distance]:
-        for phys in phys_pairs[0]:
+    for num in config.num_pairs[distance]:
+        for phys in config.phys_pairs[0]:
 
             stimulus_pool["neutral_numerical"].append({
                 "numbers": num,
