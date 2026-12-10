@@ -14,6 +14,7 @@ exp = xpy.design.Experiment(
 exp.data_variable_names = [
     "subject_id", 
     "task",
+    "block",
     "trial",
     "left_number",
     "right_number",
@@ -24,6 +25,7 @@ exp.data_variable_names = [
     "physical_distance",
     "response",
     "correct_response",
+    "correct",
     "response_time_ms"
     ]
 
@@ -191,6 +193,7 @@ def make_stimulus_screen(trial):
         stim.plot(screen)
     return screen
 
+
 # ---------------------------------------------
 # EXPERIMENT START 
 # ---------------------------------------------
@@ -219,25 +222,54 @@ instructions.present()
 exp.keyboard.wait(xpy.misc.constants.K_SPACE)  # attend la touche espace
 
 block = build_block(stimulus_pool, task, "N25")
-trial = block[0]
-print(trial)
 
-screen = make_stimulus_screen(trial)
-screen.present()
-exp.clock.wait(3000)
-
-# Trial presentation
-fixcross_screen.present()
-exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
-
-# Response collection
-
-# Intertrial interval
-intertrial_screen.present()
-exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS )
-
-# Data saving
-
+trial_number = 0
+for trial in block[:5]:  # just a few trials for testing
+    trial_number += 1
+    stimulus_screen = make_stimulus_screen(trial)
+    fixcross_screen.present()
+    exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
+    
+    # Stimulus presentation and response collection
+    exp.keyboard.clear()
+    stimulus_screen.present()
+    key, rt = exp.keyboard.wait(
+        keys=[xpy.misc.constants.K_f, xpy.misc.constants.K_j],
+        duration=config.MAX_RESPONSE_TIME_MS
+        )
+    
+    if key == xpy.misc.constants.K_f:
+        response = "F"
+    elif key == xpy.misc.constants.K_j:
+        response = "J"
+    else:
+        response = None  # no response within the time limit
+    
+    correct_resp = correct_response(trial, task)
+    
+    # empty screen after response or timeout
+    intertrial_screen.present()
+    exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
+    
+    # Data saving
+    exp.data.add([
+        exp.subject,
+        task,
+        "N25",
+        trial_number,
+        trial["numbers"][0],
+        trial["numbers"][1],
+        trial["fonts"][0],
+        trial["fonts"][1],
+        trial["congruency"],
+        trial["numerical_distance"],
+        trial["physical_distance"],
+        response,
+        correct_resp,
+        response == correct_resp,
+        rt if response is not None else None
+    ])
+    
 
 # ---------------------------------------------
 # EXPERIMENT END
