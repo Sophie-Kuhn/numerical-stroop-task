@@ -1,0 +1,16 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 17:33:45
+#sha1: b05649
+#modules: config.py (d5d614)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='eduroam-prg-gm-1-0-32.net.univ-paris-diderot.fr', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10635,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10635,design,logged,
+10635,Experiment,started
+10636,stderr,received,'Traceback (most recent call last):'
+10637,stderr,received,'  File "/Users/sophiekuhn/Documents/Sciences Cognitives/Cours programmation/numerical-stroop-task/numerical-stroop.py", line 204, in <module>\n    task = config.task_for_subject(exp.subject)\n           ^^^^^^^^^^^^^^^^^^^^^^^'
+10637,stderr,received,"AttributeError: module 'config' has no attribute 'task_for_subject'"

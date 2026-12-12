@@ -213,7 +213,9 @@ instructions = xpy.stimuli.TextScreen(
           "Respond as quickly and accurately as possible.\n\n"
           "Press SPACE to start."),
     text_colour=config.FOREGROUND_COLOR, 
-    background_colour=config.BACKGROUND_COLOR
+    background_colour=config.BACKGROUND_COLOR,
+    heading_size=config.HEADING_SIZE,
+    text_size=config.TEXT_SIZE
     )
 # Counterbalancing
 

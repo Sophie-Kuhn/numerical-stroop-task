@@ -1,0 +1,19 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 17:35:45
+#sha1: 71fead
+#modules: config.py (323798)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='eduroam-prg-gm-1-0-32.net.univ-paris-diderot.fr', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10928,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10928,design,logged,
+10928,Experiment,started
+10947,Stimulus,presented,5
+19208,Experiment,paused
+19229,Stimulus,presented,6
+20261,Keyboard,received,y,wait_char
+20261,Experiment,ended
+20279,Stimulus,presented,6

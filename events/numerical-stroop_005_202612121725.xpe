@@ -1,0 +1,21 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 17:25:02
+#sha1: eff4eb
+#modules: config.py (4a532f)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='eduroam-prg-gm-1-0-32.net.univ-paris-diderot.fr', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10621,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10621,design,logged,
+10621,Experiment,started
+10621,stderr,received,'Exception ignored in: <function Visual.__del__ at 0x10afab380>'
+10621,stderr,received,'Traceback (most recent call last):'
+10621,stderr,received,'  File "/Users/sophiekuhn/ppe-sandbox/.venv/lib/python3.13/site-packages/expyriment/stimuli/_visual.py", line 266, in __del__'
+10624,stderr,received,'    if self._compression_filename is not None:'
+10624,stderr,received,"AttributeError: 'TextScreen' object has no attribute '_compression_filename'"
+10625,stderr,received,'Traceback (most recent call last):'
+10625,stderr,received,'  File "/Users/sophiekuhn/Documents/Sciences Cognitives/Cours programmation/numerical-stroop-task/numerical-stroop.py", line 212, in <module>\n    instructions = xpy.stimuli.TextScreen(\n        heading="Instructions",\n    ...<7 lines>...\n        font_size=1000,\n        )'
+10625,stderr,received,"TypeError: TextScreen.__init__() got an unexpected keyword argument 'font_size'. Did you mean 'text_size'?"

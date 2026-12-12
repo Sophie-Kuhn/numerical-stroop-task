@@ -1,0 +1,39 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Thu Dec 10 2026 16:24:21
+#sha1: 4dfd71
+#modules: config.py (97ab65)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='macbook-air-5.home', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10108,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10108,design,logged,
+10108,Experiment,started
+10138,Stimulus,presented,5
+10985,Keyboard,received,32,wait
+11027,Stimulus,presented,1
+13044,Stimulus,presented,6
+15044,Keyboard,received,None,wait
+15060,Stimulus,presented,2
+15389,Stimulus,presented,1
+17407,Stimulus,presented,9
+19407,Keyboard,received,None,wait
+19424,Stimulus,presented,2
+19739,Stimulus,presented,1
+21759,Stimulus,presented,12
+23759,Keyboard,received,None,wait
+23776,Stimulus,presented,2
+24089,Stimulus,presented,1
+26109,Stimulus,presented,15
+28109,Keyboard,received,None,wait
+28127,Stimulus,presented,2
+28439,Stimulus,presented,1
+30457,Stimulus,presented,18
+32457,Keyboard,received,None,wait
+32478,Stimulus,presented,2
+32789,Stimulus,presented,3
+33089,Experiment,ended
+33092,Data,saved
+33105,Stimulus,presented,21
