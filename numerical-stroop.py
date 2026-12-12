@@ -213,7 +213,7 @@ instructions = xpy.stimuli.TextScreen(
           "Press F if the bigger one is on the LEFT\n"
           "Press J if the bigger one is on the RIGHT\n\n"
           "Respond as quickly and accurately as possible.\n\n"
-          "Press SPACE to start."),
+          "Press SPACE to start your training before completing the main experiment."),
     text_colour=config.FOREGROUND_COLOR, 
     background_colour=config.BACKGROUND_COLOR,
     heading_size=config.HEADING_SIZE,
