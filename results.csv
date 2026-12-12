@@ -1,0 +1,6 @@
+subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+1,physical,N25,1,6,6,44,40,neutral,0,1,F,F,True,1442
+1,physical,N25,2,9,7,44,52,incongruent,2,2,J,J,True,533
+1,physical,N25,3,9,4,52,76,incongruent,5,5,J,J,True,573
+1,physical,N25,4,3,4,67,76,congruent,1,1,J,J,True,559
+1,physical,N25,5,7,6,48,52,incongruent,1,1,F,J,False,506

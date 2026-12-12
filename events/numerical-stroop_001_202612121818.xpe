@@ -1,0 +1,39 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Sat Dec 12 2026 18:18:33
+#sha1: 810456
+#modules: config.py (323798)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='eduroam-prg-gm-1-0-32.net.univ-paris-diderot.fr', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10215,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10215,design,logged,
+10215,Experiment,started
+10232,Stimulus,presented,5
+11011,Keyboard,received,32,wait
+11037,Stimulus,presented,1
+11549,Stimulus,presented,6
+12992,Keyboard,received,102,wait
+13017,Stimulus,presented,2
+13332,Stimulus,presented,1
+13849,Stimulus,presented,9
+14382,Keyboard,received,106,wait
+14399,Stimulus,presented,2
+14715,Stimulus,presented,1
+15232,Stimulus,presented,12
+15806,Keyboard,received,106,wait
+15816,Stimulus,presented,2
+16132,Stimulus,presented,1
+16649,Stimulus,presented,15
+17209,Keyboard,received,106,wait
+17232,Stimulus,presented,2
+17549,Stimulus,presented,1
+18066,Stimulus,presented,18
+18572,Keyboard,received,102,wait
+18582,Stimulus,presented,2
+18899,Stimulus,presented,3
+19199,Experiment,ended
+19200,Data,saved
+19215,Stimulus,presented,21

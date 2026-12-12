@@ -1,14 +1,16 @@
 #Expyriment 1.0.1 (Python 3.13.15), .xpd-file, coding: UTF-8
-#date: Sat Dec 12 2026 17:04:22
+#date: Sat Dec 12 2026 18:18:33
 #--EXPERIMENT INFO
 #e mainfile: numerical-stroop.py
-#e sha1: 4dfd71
-#e modules: config.py (97ab65)
+#e sha1: 810456
+#e modules: config.py (323798)
 #e Experiment: numerical-stroop
 #e no between subject factors
 #--SUBJECT INFO
 #s id: 1
 subject_id,subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
-1,1,physical,N25,1,1,6,40,56,congruent,5,5,None,J,False,None
-1,1,physical,N25,2,2,4,48,40,incongruent,2,2,None,F,False,None
-1,1,physical,N25,3,8,6,67,56,congruent,2,2,None,F,False,None
+1,1,physical,N25,1,6,6,44,40,neutral,0,1,F,F,True,1442
+1,1,physical,N25,2,9,7,44,52,incongruent,2,2,J,J,True,533
+1,1,physical,N25,3,9,4,52,76,incongruent,5,5,J,J,True,573
+1,1,physical,N25,4,3,4,67,76,congruent,1,1,J,J,True,559
+1,1,physical,N25,5,7,6,48,52,incongruent,1,1,F,J,False,506

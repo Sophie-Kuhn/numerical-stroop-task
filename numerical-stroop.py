@@ -1,6 +1,8 @@
 import expyriment as xpy
 import config
 import random
+import csv
+import os
 
 # ---------------------------------------------
 # EXPERIMENT INITIALIZATION
@@ -225,6 +227,7 @@ exp.keyboard.wait(xpy.misc.constants.K_SPACE)  # attend la touche espace
 
 block = build_block(stimulus_pool, task, "N25")
 
+all_rows = []
 trial_number = 0
 for trial in block[:5]:  # just a few trials for testing
     trial_number += 1
@@ -254,24 +257,18 @@ for trial in block[:5]:  # just a few trials for testing
     exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
     
     # Data saving
-    exp.data.add([
-        exp.subject,
-        task,
-        "N25",
-        trial_number,
-        trial["numbers"][0],
-        trial["numbers"][1],
-        trial["fonts"][0],
-        trial["fonts"][1],
-        trial["congruency"],
-        trial["numerical_distance"],
+    row = [
+        exp.subject, task, "N25", trial_number,
+        trial["numbers"][0], trial["numbers"][1],
+        trial["fonts"][0], trial["fonts"][1],
+        trial["congruency"], trial["numerical_distance"],
         trial["physical_distance"],
-        response,
-        correct_resp,
-        response == correct_resp,
+        response, correct_resp, response == correct_resp,
         rt if response is not None else None
-    ])
-    
+    ]
+    exp.data.add(row)      
+    all_rows.append(row) 
+
 
 # ---------------------------------------------
 # EXPERIMENT END
@@ -279,4 +276,13 @@ for trial in block[:5]:  # just a few trials for testing
 end_screen.present()
 exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
 
+csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.csv")
+file_exists = os.path.isfile(csv_path)
+
+with open(csv_path, "a", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    if not file_exists:
+        writer.writerow(exp.data_variable_names)   
+    writer.writerows(all_rows)
+    
 xpy.control.end()
