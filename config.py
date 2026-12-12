@@ -41,7 +41,9 @@ def task_for_subject(subject_id):
     return "physical" if subject_id % 2 == 1 else "numerical"
 
 # Number of trials of conditions in each block
+# Practice is N25
 BLOCK_COUNTS = {
+    "practice":{"congruent": 6, "incongruent": 6, "neutral": 4},
     "N25": {"congruent": 96, "incongruent": 96, "neutral": 64},
     "N75": {"congruent": 32, "incongruent": 32, "neutral": 192},
 }

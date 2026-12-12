@@ -196,8 +196,92 @@ def make_stimulus_screen(trial):
     return screen
 
 
+
+def show_message(heading, text):
+    screen = xpy.stimuli.TextScreen(
+        heading=heading,
+        text=text,
+        text_colour=config.FOREGROUND_COLOR,
+        background_colour=config.BACKGROUND_COLOR,
+        heading_size=config.HEADING_SIZE,
+        text_size=config.TEXT_SIZE
+    )
+    screen.present()
+    exp.keyboard.wait(xpy.misc.constants.K_SPACE)
+
+
+def run_block(block_name, trials, task):
+    rows = []
+    for trial_number, trial in enumerate(trials, start=1):
+        stimulus_screen = make_stimulus_screen(trial)
+        fixcross_screen.present()
+        exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
+
+        # Stimulus presentation and response collection
+        exp.keyboard.clear()
+        stimulus_screen.present()
+        key, rt = exp.keyboard.wait(
+            keys=[xpy.misc.constants.K_f, xpy.misc.constants.K_j],
+            duration=config.MAX_RESPONSE_TIME_MS
+            )
+
+        if key == xpy.misc.constants.K_f:
+            response = "F"
+        elif key == xpy.misc.constants.K_j:
+            response = "J"
+        else:
+            response = None  # no response within the time limit
+
+        correct_resp = correct_response(trial, task)
+        # Feedback for practice trials only
+        if block_name == "practice":
+            if response is None:
+                feedback_text = "Too slow!"
+                feedback_colour = (255, 165, 0)
+            elif response == correct_resp:
+                feedback_text = "Correct!"
+                feedback_colour = (0, 255, 0)
+            else:
+                feedback_text = "Wrong!"
+                feedback_colour = (255, 0, 0)
+
+            feedback = xpy.stimuli.TextLine(
+                text=feedback_text,
+                text_size=config.TEXT_SIZE,
+                text_colour=feedback_colour
+            )
+
+            feedback.present()
+            exp.clock.wait(500)
+
+        # empty screen after response or timeout
+        intertrial_screen.present()
+        exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
+
+        # Data saving
+        row = [
+            exp.subject,
+            task,
+            block_name,
+            trial_number,
+            trial["numbers"][0],
+            trial["numbers"][1],
+            trial["fonts"][0],
+            trial["fonts"][1],
+            trial["congruency"],
+            trial["numerical_distance"],
+            trial["physical_distance"],
+            response,
+            correct_resp,
+            response == correct_resp,
+            rt if response is not None else None
+        ]
+        exp.data.add(row)
+        rows.append(row)
+    return rows
+
 # ---------------------------------------------
-# EXPERIMENT START 
+# EXPERIMENT START
 # ---------------------------------------------
 
 xpy.control.start(skip_ready_screen=True)
@@ -207,67 +291,40 @@ task = config.task_for_subject(exp.subject)
 question = ("Which number is PHYSICALLY bigger?" if task == "physical"
             else "Which number is NUMERICALLY bigger?")
 
-instructions = xpy.stimuli.TextScreen(
-    heading="Instructions",
-     text=(f"{question}\n\n"
-          "Press F if the bigger one is on the LEFT\n"
-          "Press J if the bigger one is on the RIGHT\n\n"
-          "Respond as quickly and accurately as possible.\n\n"
-          "Press SPACE to start your training before completing the main experiment."),
-    text_colour=config.FOREGROUND_COLOR, 
-    background_colour=config.BACKGROUND_COLOR,
-    heading_size=config.HEADING_SIZE,
-    text_size=config.TEXT_SIZE
-    )
-# Counterbalancing
+show_message(
+    "Instructions",
+    f"{question}\n\n"
+    "Press F if the bigger one is on the LEFT\n"
+    "Press J if the bigger one is on the RIGHT\n\n"
+    "Respond as quickly and accurately as possible.\n\n"
+    "Press SPACE to start your training before completing the main experiment."
+)
+# ---------------------------------------------
+# PRACTICE BLOCK
+# ---------------------------------------------
 
-# Instructions
-instructions.present()
-exp.keyboard.wait(xpy.misc.constants.K_SPACE)  # attend la touche espace
+practice_block = build_block(stimulus_pool, task, "practice")
+
+# Starting message
+show_message(
+    "Practice Block",
+    f"You will now complete {len(practice_block)} practice trials.\n\n"
+    "Press SPACE to begin."
+)
+
+# Run practice trials
+all_rows = run_block("practice", practice_block, task)
+
+# Ending message
+show_message(
+    "Practice Complete",
+    "You have finished the practice block.\n\n"
+    "Press SPACE to start the main task."
+)
 
 block = build_block(stimulus_pool, task, "N25")
 
-all_rows = []
-trial_number = 0
-for trial in block[:5]:  # just a few trials for testing
-    trial_number += 1
-    stimulus_screen = make_stimulus_screen(trial)
-    fixcross_screen.present()
-    exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
-    
-    # Stimulus presentation and response collection
-    exp.keyboard.clear()
-    stimulus_screen.present()
-    key, rt = exp.keyboard.wait(
-        keys=[xpy.misc.constants.K_f, xpy.misc.constants.K_j],
-        duration=config.MAX_RESPONSE_TIME_MS
-        )
-    
-    if key == xpy.misc.constants.K_f:
-        response = "F"
-    elif key == xpy.misc.constants.K_j:
-        response = "J"
-    else:
-        response = None  # no response within the time limit
-    
-    correct_resp = correct_response(trial, task)
-    
-    # empty screen after response or timeout
-    intertrial_screen.present()
-    exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
-    
-    # Data saving
-    row = [
-        exp.subject, task, "N25", trial_number,
-        trial["numbers"][0], trial["numbers"][1],
-        trial["fonts"][0], trial["fonts"][1],
-        trial["congruency"], trial["numerical_distance"],
-        trial["physical_distance"],
-        response, correct_resp, response == correct_resp,
-        rt if response is not None else None
-    ]
-    exp.data.add(row)      
-    all_rows.append(row) 
+all_rows.extend(run_block("N25", block[:5], task))  # Just a few main trials for testing.
 
 
 # ---------------------------------------------
