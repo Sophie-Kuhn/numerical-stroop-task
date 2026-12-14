@@ -15,8 +15,10 @@ exp = xpy.design.Experiment(
 
 exp.data_variable_names = [
     "subject_id", 
+    "position",    # 1-4: rank of the condition in the session (for order effects)
     "task",
-    "block",
+    "proportion",  # N25 / N75 / practice
+    "phase",       # practice / main
     "trial",
     "left_number",
     "right_number",
@@ -198,8 +200,9 @@ def show_message(heading, text):
     exp.keyboard.wait(xpy.misc.constants.K_SPACE)
 
 
-def run_block(block_name, trials, task):
+def run_block(block_name, trials, task, proportion, position):    
     rows = []
+    trials = trials[:6]
     for trial_number, trial in enumerate(trials, start=1):
         stimulus_screen = make_stimulus_screen(trial)
         fixcross_screen.present()
@@ -249,7 +252,9 @@ def run_block(block_name, trials, task):
         # Data saving
         row = [
             exp.subject,
+            position,
             task,
+            proportion,
             block_name,
             trial_number,
             trial["numbers"][0],
@@ -274,8 +279,10 @@ def run_block(block_name, trials, task):
 
 xpy.control.start(skip_ready_screen=True)
 
-# Task assignment from participant number
-task = config.task_for_subject(exp.subject)
+conditions = config.conditions_for_subject(exp.subject)
+all_rows = []
+
+task = conditions[0][0]   # the practice uses the task of the first main block
 question = ("Which number is PHYSICALLY bigger?" if task == "physical"
             else "Which number is NUMERICALLY bigger?")
 
@@ -287,8 +294,21 @@ show_message(
     "Respond as quickly and accurately as possible.\n\n"
     "Press SPACE to start your training before completing the main experiment."
 )
+
+def show_instructions(task, footer):
+    question = ("Which number is PHYSICALLY bigger?" if task == "physical"
+                else "Which number is NUMERICALLY bigger?")
+    show_message(
+        "Instructions",
+        f"{question}\n\n"
+        "Press F if the bigger one is on the LEFT\n"
+        "Press J if the bigger one is on the RIGHT\n\n"
+        f"{footer}\n\n"
+        "Press SPACE to continue."
+    )
+
 # ---------------------------------------------
-# PRACTICE BLOCK
+# PRACTICE BLOCK (once at the start)
 # ---------------------------------------------
 
 practice_block = build_block(stimulus_pool, task, "practice")
@@ -301,8 +321,7 @@ show_message(
 )
 
 # Run practice trials
-all_rows = run_block("practice", practice_block, task)
-
+all_rows = run_block("practice", practice_block, task, "practice", 0)
 # Ending message
 show_message(
     "Practice Complete",
@@ -310,9 +329,23 @@ show_message(
     "Press SPACE to start the main task."
 )
 
-block = build_block(stimulus_pool, task, "N25")
+# ---------------------------------------------
+# EXPERIMENT BLOCKS (2 blocks, order counterbalanced)
+# ---------------------------------------------
 
-all_rows.extend(run_block("N25", block[:5], task))  # Just a few main trials for testing.
+for position, (task, proportion) in enumerate(conditions, start=1):
+    show_instructions(task, "Respond as quickly and accurately as possible.")
+
+    trials = build_block(stimulus_pool, task, proportion)
+    all_rows.extend(run_block("main", trials, task, proportion, position))
+
+    if position < len(conditions):
+        show_message(
+            "Break",
+            f"Block {position} of {len(conditions)} complete.\n\n"
+            "Take a short break.\n\n"
+            "Press SPACE when you are ready to continue."
+        )
 
 
 # ---------------------------------------------

@@ -1,0 +1,61 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Mon Dec 14 2026 11:34:07
+#sha1: 102eeb
+#modules: config.py (e77533)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='macbook-air-5.home', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+10482,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,position,task,proportion,phase,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+10482,design,logged,
+10482,Experiment,started
+10515,Stimulus,presented,4
+12499,Keyboard,received,32,wait
+12520,Stimulus,presented,1
+13036,Stimulus,presented,5
+13621,Keyboard,received,106,wait
+13631,Stimulus,presented,8
+14148,Stimulus,presented,2
+14465,Stimulus,presented,1
+14982,Stimulus,presented,9
+15469,Keyboard,received,106,wait
+15481,Stimulus,presented,12
+15999,Stimulus,presented,2
+16315,Stimulus,presented,1
+16832,Stimulus,presented,13
+17356,Keyboard,received,106,wait
+17365,Stimulus,presented,16
+17882,Stimulus,presented,2
+18199,Stimulus,presented,1
+18716,Stimulus,presented,17
+19200,Keyboard,received,106,wait
+19215,Stimulus,presented,20
+19732,Stimulus,presented,2
+20049,Stimulus,presented,1
+20566,Stimulus,presented,21
+21030,Keyboard,received,106,wait
+21048,Stimulus,presented,24
+21566,Stimulus,presented,2
+21882,Stimulus,presented,1
+22399,Stimulus,presented,25
+22846,Keyboard,received,106,wait
+22865,Stimulus,presented,28
+23383,Stimulus,presented,2
+23698,Stimulus,presented,29
+24526,Keyboard,received,32,wait
+24548,Stimulus,presented,30
+26732,Keyboard,received,32,wait
+26750,Stimulus,presented,1
+27268,Stimulus,presented,31
+27856,Keyboard,received,106,wait
+27865,Stimulus,presented,2
+28182,Stimulus,presented,1
+28699,Stimulus,presented,34
+29191,Experiment,paused
+29198,Stimulus,presented,37
+30496,Keyboard,received,y,wait_char
+30496,Experiment,ended
+30499,Data,saved
+30518,Stimulus,presented,37
