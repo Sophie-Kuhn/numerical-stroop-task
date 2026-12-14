@@ -156,6 +156,10 @@ fixcross_screen.preload()
 # ---------------------------------------------
 
 def build_block(pool, task, proportion):
+    # Build the list of trials for one block
+    # pool: dictionary of all possible stimuli, grouped by condition
+    # task: "physical" or "numerical"
+    # proportion: key of config.BLOCK_COUNTS ("practice", "N25" or "N75")
     counts = config.BLOCK_COUNTS[proportion]
     neutral_key = "neutral_physical" if task == "physical" else "neutral_numerical"
     
@@ -169,10 +173,12 @@ def build_block(pool, task, proportion):
     return trials
 
 def correct_response(trial, task):
+    # Return the expected key: "F" if the bigger item is on the left, "J" if it is on the right
     values = trial["numbers"] if task == "numerical" else trial["fonts"]
     return "F" if values[0] > values[1] else "J"
 
 def make_stimulus_screen(trial):
+    # Build the screen showing the two digits
     screen = xpy.stimuli.BlankScreen(colour=config.BACKGROUND_COLOR)
     xs = (-config.DIGIT_OFFSET_PX, config.DIGIT_OFFSET_PX)
     for digit, size, x in zip(trial["numbers"], trial["fonts"], xs):
@@ -188,6 +194,7 @@ def make_stimulus_screen(trial):
 
 
 def show_message(heading, text):
+    # Display a text screen and wait for SPACE
     screen = xpy.stimuli.TextScreen(
         heading=heading,
         text=text,
@@ -200,9 +207,13 @@ def show_message(heading, text):
     exp.keyboard.wait(xpy.misc.constants.K_SPACE)
 
 
-def run_block(block_name, trials, task, proportion, position):    
+def run_block(block_name, trials, task, proportion, position):  
+    # Run all the trials of a block and return the data rows.
+    # block_name: "practice" or the name of the main block
+    # proportion: neutral proportion of the block (saved in the data)
+    # position: position of the block in the counterbalanced order (saved in the data)  
     rows = []
-    trials = trials[:6]
+    trials = trials[:6] # TESTING ONLY: remove for the real experiment.
     for trial_number, trial in enumerate(trials, start=1):
         stimulus_screen = make_stimulus_screen(trial)
         fixcross_screen.present()
