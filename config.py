@@ -13,7 +13,7 @@ DIGIT_OFFSET_PX = 100   # distance of each digit from the screen centre
 
 
 # Pairs by distance (Table 1 of Dadon & Henik, 2017). Distance 0 = neutral.
-num_pairs = {
+NUM_PAIRS = {
     0: [(1,1), (2,2), (3,3), (4,4),
         (6,6), (7,7), (8,8), (9,9)],
     1: [(1,2), (3,4), (6,7), (8,9)],
@@ -21,7 +21,7 @@ num_pairs = {
     5: [(1,6), (2,7), (3,8), (4,9)]
     }
 
-phys_pairs = {
+PHYS_PAIRS = {
     0: [(40,40), (44,44), (48,48), (52,52),
         (56,56), (60,60), (67,67), (76,76)],
     1: [(40,44), (48,52), (56,60), (67,76)],
