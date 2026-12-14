@@ -227,14 +227,14 @@ def run_block(block_name, trials, task, proportion, position):
         # Feedback for practice trials only
         if block_name == "practice":
             if response is None:
-                feedback_text = "Too slow!"
-                feedback_colour = (255, 165, 0)
+                feedback_text = config.FEEDBACK_TEXT_SLOW
+                feedback_colour = config.FEEDBACK_COLOR_SLOW
             elif response == correct_resp:
-                feedback_text = "Correct!"
-                feedback_colour = (0, 255, 0)
+                feedback_text = config.FEEDBACK_TEXT_CORRECT
+                feedback_colour = config.FEEDBACK_COLOR_CORRECT
             else:
-                feedback_text = "Wrong!"
-                feedback_colour = (255, 0, 0)
+                feedback_text = config.FEEDBACK_TEXT_INCORRECT
+                feedback_colour = config.FEEDBACK_COLOR_INCORRECT
 
             feedback = xpy.stimuli.TextLine(
                 text=feedback_text,

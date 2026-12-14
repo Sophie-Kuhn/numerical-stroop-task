@@ -1,6 +1,7 @@
 #Numerical Stroop Task Constants
 BACKGROUND_COLOR = (0, 0, 0)
 FOREGROUND_COLOR = (255, 255, 255)
+
 INITIAL_FIXATION_DURATION_MS = 500  
 INTERTRIAL_INTERVAL_DURATION_MS = 300
 MAX_RESPONSE_TIME_MS = 2000
@@ -11,6 +12,12 @@ CROSS_SIZE = (20, 20)
 LINE_WIDTH_CROSS = 4
 DIGIT_OFFSET_PX = 100   # distance of each digit from the screen centre
 
+FEEDBACK_TEXT_SLOW = "Too slow!"
+FEEDBACK_COLOR_SLOW = (255, 165, 0)
+FEEDBACK_TEXT_CORRECT = "Correct!"
+FEEDBACK_COLOR_CORRECT = (0, 255, 0)
+FEEDBACK_TEXT_INCORRECT = "Wrong!"
+FEEDBACK_COLOR_INCORRECT = (255, 0, 0)
 
 # Pairs by distance (Table 1 of Dadon & Henik, 2017). Distance 0 = neutral.
 NUM_PAIRS = {
