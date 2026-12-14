@@ -34,10 +34,10 @@ exp.data_variable_names = [
 xpy.control.initialize(exp)
 
 #---------------------------------------------
-# VALUE GENERATION FOR THE STIMULI # MIGHT NEED TO MOVE DPND ON INIT
+# VALUE GENERATION FOR THE STIMULI 
 #---------------------------------------------
 # Generate the dictionary from the config parameters
-#num pair and physical pair
+
 # stimulus pool init
 stimulus_pool = {
     "congruent": [],
@@ -142,23 +142,11 @@ fixcross_screen = xpy.stimuli.BlankScreen(
     colour=config.BACKGROUND_COLOR
     )
 
-intertrial_screen =xpy.stimuli.BlankScreen(
-    colour=config.BACKGROUND_COLOR
-    )
-
-
-end_screen = xpy.stimuli.BlankScreen(
-    colour=config.BACKGROUND_COLOR
-    )
+blank_screen = xpy.stimuli.BlankScreen(colour=config.BACKGROUND_COLOR)
 
 # Fixation on stimulus and text screens
-for screen in [fixcross_screen]:# have to add the names of differents screen
-    fixcross.plot(screen)
-
-# Preloading
-for stimulus in [fixcross]: # have to add the names of differents stim
-    stimulus.preload()
-
+fixcross.plot(fixcross_screen)
+fixcross_screen.preload()
 
 
 # ---------------------------------------------
@@ -255,7 +243,7 @@ def run_block(block_name, trials, task):
             exp.clock.wait(500)
 
         # empty screen after response or timeout
-        intertrial_screen.present()
+        blank_screen.present()
         exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
 
         # Data saving
@@ -330,7 +318,7 @@ all_rows.extend(run_block("N25", block[:5], task))  # Just a few main trials for
 # ---------------------------------------------
 # EXPERIMENT END
 # ---------------------------------------------
-end_screen.present()
+blank_screen.present()
 exp.clock.wait(config.INTERTRIAL_INTERVAL_DURATION_MS)
 
 csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.csv")
