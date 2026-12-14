@@ -48,8 +48,8 @@ stimulus_pool = {
 
 # create congruent
 for distance in (1, 2, 5):
-    for num in config.num_pairs[distance]:
-        for phys in config.phys_pairs[distance]:
+    for num in config.NUM_PAIRS[distance]:
+        for phys in config.PHYS_PAIRS[distance]:
 
             stimulus_pool["congruent"].append({
                 "numbers": num,
@@ -69,8 +69,8 @@ for distance in (1, 2, 5):
             
 #create incongruent
 for distance in (1, 2, 5):
-    for num in config.num_pairs[distance]:
-        for phys in config.phys_pairs[distance]:
+    for num in config.NUM_PAIRS[distance]:
+        for phys in config.PHYS_PAIRS[distance]:
 
             stimulus_pool["incongruent"].append({
                 "numbers": num,
@@ -89,8 +89,8 @@ for distance in (1, 2, 5):
             })
 #neutral physical generation
 for distance in (1, 2, 5):
-    for num in config.num_pairs[0]:
-        for phys in config.phys_pairs[distance]:
+    for num in config.NUM_PAIRS[0]:
+        for phys in config.PHYS_PAIRS[distance]:
 
             stimulus_pool["neutral_physical"].append({
                 "numbers": num,
@@ -109,8 +109,8 @@ for distance in (1, 2, 5):
             })
 # neutral numerical
 for distance in (1, 2, 5):
-    for num in config.num_pairs[distance]:
-        for phys in config.phys_pairs[0]:
+    for num in config.NUM_PAIRS[distance]:
+        for phys in config.PHYS_PAIRS[0]:
 
             stimulus_pool["neutral_numerical"].append({
                 "numbers": num,
