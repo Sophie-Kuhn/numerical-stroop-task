@@ -47,3 +47,6 @@ BLOCK_COUNTS = {
     "N25": {"congruent": 96, "incongruent": 96, "neutral": 64},
     "N75": {"congruent": 32, "incongruent": 32, "neutral": 192},
 }
+
+def block_order_for_subject(subject_id):
+    return ["N25", "N75"] if ((subject_id - 1) // 2) % 2 == 0 else ["N75", "N25"]

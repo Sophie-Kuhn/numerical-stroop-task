@@ -1,0 +1,32 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpd-file, coding: UTF-8
+#date: Sat Dec 12 2026 18:45:02
+#--EXPERIMENT INFO
+#e mainfile: numerical-stroop.py
+#e sha1: fa706d
+#e modules: config.py (ce04d2)
+#e Experiment: numerical-stroop
+#e no between subject factors
+#--SUBJECT INFO
+#s id: 2
+subject_id,subject_id,task,block,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+2,2,numerical,practice,1,7,9,76,76,neutral,2,0,J,J,True,456
+2,2,numerical,practice,2,4,2,40,48,incongruent,2,2,J,F,False,311
+2,2,numerical,practice,3,7,9,52,44,incongruent,2,2,J,J,True,387
+2,2,numerical,practice,4,1,6,56,40,incongruent,5,5,J,J,True,446
+2,2,numerical,practice,5,7,6,52,48,congruent,1,1,None,F,False,None
+2,2,numerical,practice,6,2,4,48,40,incongruent,2,2,J,J,True,351
+2,2,numerical,practice,7,3,4,44,44,neutral,1,0,F,J,False,338
+2,2,numerical,practice,8,9,7,48,40,congruent,2,2,J,F,False,606
+2,2,numerical,practice,9,1,3,40,48,congruent,2,2,J,J,True,393
+2,2,numerical,practice,10,4,2,56,56,neutral,2,0,J,F,False,488
+2,2,numerical,practice,11,2,4,67,56,incongruent,2,2,J,J,True,349
+2,2,numerical,practice,12,6,8,44,52,congruent,2,2,J,J,True,388
+2,2,numerical,practice,13,1,2,48,48,neutral,1,0,J,J,True,318
+2,2,numerical,practice,14,4,3,56,60,incongruent,1,1,J,F,False,374
+2,2,numerical,practice,15,2,4,44,52,congruent,2,2,J,J,True,432
+2,2,numerical,practice,16,3,8,44,60,congruent,5,5,J,J,True,205
+2,2,numerical,N25,1,6,1,60,44,congruent,5,5,J,F,False,848
+2,2,numerical,N25,2,7,6,44,40,congruent,1,1,F,F,True,396
+2,2,numerical,N25,3,9,4,56,40,congruent,5,5,J,F,False,359
+2,2,numerical,N25,4,3,8,52,52,neutral,5,0,F,J,False,355
+2,2,numerical,N25,5,2,4,67,56,incongruent,2,2,J,J,True,312
