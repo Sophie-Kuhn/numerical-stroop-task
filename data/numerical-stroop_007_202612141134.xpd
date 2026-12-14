@@ -1,0 +1,41 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpd-file, coding: UTF-8
+#date: Mon Dec 14 2026 11:34:52
+#--EXPERIMENT INFO
+#e mainfile: numerical-stroop.py
+#e sha1: a82d8b
+#e modules: config.py (e77533)
+#e Experiment: numerical-stroop
+#e no between subject factors
+#--SUBJECT INFO
+#s id: 7
+subject_id,subject_id,position,task,proportion,phase,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+7,7,0,physical,practice,practice,1,8,3,56,40,congruent,5,5,F,F,True,692
+7,7,0,physical,practice,practice,2,4,4,67,48,neutral,0,5,F,F,True,547
+7,7,0,physical,practice,practice,3,9,4,48,67,incongruent,5,5,J,J,True,475
+7,7,0,physical,practice,practice,4,7,7,40,44,neutral,0,1,J,J,True,501
+7,7,0,physical,practice,practice,5,6,1,67,48,congruent,5,5,F,F,True,406
+7,7,0,physical,practice,practice,6,7,6,56,60,incongruent,1,1,J,J,True,454
+7,7,1,physical,N75,main,1,9,9,48,40,neutral,0,2,F,F,True,541
+7,7,1,physical,N75,main,2,1,1,48,40,neutral,0,2,F,F,True,552
+7,7,1,physical,N75,main,3,8,8,40,44,neutral,0,1,J,J,True,427
+7,7,1,physical,N75,main,4,2,2,48,52,neutral,0,1,F,J,False,329
+7,7,1,physical,N75,main,5,6,6,52,48,neutral,0,1,J,F,False,375
+7,7,1,physical,N75,main,6,6,6,67,56,neutral,0,2,F,F,True,418
+7,7,2,numerical,N75,main,1,6,1,56,56,neutral,5,0,F,F,True,642
+7,7,2,numerical,N75,main,2,1,6,52,52,neutral,5,0,J,J,True,359
+7,7,2,numerical,N75,main,3,8,3,67,48,congruent,5,5,F,F,True,402
+7,7,2,numerical,N75,main,4,9,8,40,40,neutral,1,0,J,F,False,338
+7,7,2,numerical,N75,main,5,3,8,40,40,neutral,5,0,F,J,False,264
+7,7,2,numerical,N75,main,6,1,2,44,44,neutral,1,0,J,J,True,318
+7,7,3,numerical,N25,main,1,6,1,40,56,incongruent,5,5,J,F,False,358
+7,7,3,numerical,N25,main,2,2,7,48,67,congruent,5,5,F,J,False,264
+7,7,3,numerical,N25,main,3,1,2,56,60,congruent,1,1,J,J,True,272
+7,7,3,numerical,N25,main,4,4,2,67,56,congruent,2,2,F,F,True,235
+7,7,3,numerical,N25,main,5,8,6,52,44,congruent,2,2,J,F,False,262
+7,7,3,numerical,N25,main,6,4,3,67,76,incongruent,1,1,F,F,True,256
+7,7,4,physical,N25,main,1,9,8,56,60,incongruent,1,1,J,J,True,350
+7,7,4,physical,N25,main,2,7,7,76,67,neutral,0,1,F,F,True,261
+7,7,4,physical,N25,main,3,8,3,48,67,incongruent,5,5,J,J,True,266
+7,7,4,physical,N25,main,4,9,8,44,40,congruent,1,1,F,F,True,261
+7,7,4,physical,N25,main,5,1,2,60,56,incongruent,1,1,J,F,False,255
+7,7,4,physical,N25,main,6,4,4,76,67,neutral,0,1,F,F,True,281

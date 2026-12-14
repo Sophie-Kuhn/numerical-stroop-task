@@ -29,9 +29,19 @@ phys_pairs = {
     5: [(40,56), (44,60), (48,67), (52,76)]
     }
 
-# Task is derived from the participant number: odd -> physical, even -> numerical
-def task_for_subject(subject_id):
-    return "physical" if subject_id % 2 == 1 else "numerical"
+# 4 conditions to test. Each condition is a tuple of (task_type, block_type)
+CONDITIONS = {
+    "A": ("physical", "N25"),
+    "B": ("numerical", "N25"),
+    "C": ("physical", "N75"),
+    "D": ("numerical", "N75"),
+}
+# Balanced Latin square: each condition once per position, each transition once
+RUN_ORDERS = {1: "ABDC", 2: "BCAD", 3: "CDBA", 4: "DACB"}
+
+def conditions_for_subject(subject_id):
+    order = RUN_ORDERS[(subject_id - 1) % 4 + 1]
+    return [CONDITIONS[c] for c in order]
 
 # Number of trials of conditions in each block
 # Practice is N25
@@ -40,6 +50,3 @@ BLOCK_COUNTS = {
     "N25": {"congruent": 96, "incongruent": 96, "neutral": 64},
     "N75": {"congruent": 32, "incongruent": 32, "neutral": 192},
 }
-
-def block_order_for_subject(subject_id):
-    return ["N25", "N75"] if ((subject_id - 1) // 2) % 2 == 0 else ["N75", "N25"]
