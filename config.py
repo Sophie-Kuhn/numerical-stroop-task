@@ -1,7 +1,6 @@
 #Numerical Stroop Task Constants
 BACKGROUND_COLOR = (0, 0, 0)
 FOREGROUND_COLOR = (255, 255, 255)
-CANVAS_SIZE = (600, 300)
 INITIAL_FIXATION_DURATION_MS = 500  
 INTERTRIAL_INTERVAL_DURATION_MS = 300
 MAX_RESPONSE_TIME_MS = 2000
@@ -13,13 +12,7 @@ LINE_WIDTH_CROSS = 4
 DIGIT_OFFSET_PX = 100   # distance of each digit from the screen centre
 
 
-PHYSICAL_SIZES = [40, 44, 48, 52, 56, 60, 67, 76]
-NUMERICAL_VALUES = [1, 2, 3, 4, 6, 7, 8, 9] # we may want to tuple this later
-DISTANCES = [0, 1, 2, 5]
-# the following is a dict of a list of tuples
-# the key is equivalent to the distances and the value to the numeric pairs
-# Im such a chud, I just replaced it with explicit tables
-# there are ways to generate this w code, its not worth it for our context
+# Pairs by distance (Table 1 of Dadon & Henik, 2017). Distance 0 = neutral.
 num_pairs = {
     0: [(1,1), (2,2), (3,3), (4,4),
         (6,6), (7,7), (8,8), (9,9)],
