@@ -15,9 +15,9 @@ exp = xpy.design.Experiment(
 
 exp.data_variable_names = [
     "subject_id", 
-    "position",    # 1-4: rank of the condition in the session (for order effects)
+    "position",    # 0 for practice, 1 or 2 for main blocks
     "task",
-    "proportion",  # N25 / N75 / practice
+    "proportion",  # N25 / N75 
     "phase",       # practice / main
     "trial",
     "left_number",
@@ -209,7 +209,7 @@ def show_message(heading, text):
 
 def run_block(block_name, trials, task, proportion, position):  
     # Run all the trials of a block and return the data rows.
-    # block_name: "practice" or the name of the main block
+    # block_name: "practice" or "main" (saved in the data)
     # proportion: neutral proportion of the block (saved in the data)
     # position: position of the block in the counterbalanced order (saved in the data)  
     rows = []
