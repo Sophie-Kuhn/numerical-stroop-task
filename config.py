@@ -36,19 +36,11 @@ PHYS_PAIRS = {
     5: [(40,56), (44,60), (48,67), (52,76)]
     }
 
-# 4 conditions to test. Each condition is a tuple of (task_type, block_type)
-CONDITIONS = {
-    "A": ("physical", "N25"),
-    "B": ("numerical", "N25"),
-    "C": ("physical", "N75"),
-    "D": ("numerical", "N75"),
-}
-# Balanced Latin square: each condition once per position, each transition once
-RUN_ORDERS = {1: "ABDC", 2: "BCAD", 3: "CDBA", 4: "DACB"}
-
-def conditions_for_subject(subject_id):
-    order = RUN_ORDERS[(subject_id - 1) % 4 + 1]
-    return [CONDITIONS[c] for c in order]
+# Task : between participants. Proportion (N25/N75) : intra-participant, order counterbalanced.
+def design_for_subject(subject_id):
+    task = "physical" if subject_id % 2 == 1 else "numerical"
+    order = ("N25", "N75") if ((subject_id - 1) // 2) % 2 == 0 else ("N75", "N25")
+    return task, order
 
 # Number of trials of conditions in each block
 # Practice is N25

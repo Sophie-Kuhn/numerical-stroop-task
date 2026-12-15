@@ -290,10 +290,8 @@ def run_block(block_name, trials, task, proportion, position):
 
 xpy.control.start(skip_ready_screen=True)
 
-conditions = config.conditions_for_subject(exp.subject)
-all_rows = []
+task, proportion_order = config.design_for_subject(exp.subject)
 
-task = conditions[0][0]   # the practice uses the task of the first main block
 question = ("Which number is PHYSICALLY bigger?" if task == "physical"
             else "Which number is NUMERICALLY bigger?")
 
@@ -305,18 +303,6 @@ show_message(
     "Respond as quickly and accurately as possible.\n\n"
     "Press SPACE to start your training before completing the main experiment."
 )
-
-def show_instructions(task, footer):
-    question = ("Which number is PHYSICALLY bigger?" if task == "physical"
-                else "Which number is NUMERICALLY bigger?")
-    show_message(
-        "Instructions",
-        f"{question}\n\n"
-        "Press F if the bigger one is on the LEFT\n"
-        "Press J if the bigger one is on the RIGHT\n\n"
-        f"{footer}\n\n"
-        "Press SPACE to continue."
-    )
 
 # ---------------------------------------------
 # PRACTICE BLOCK (once at the start)
@@ -332,7 +318,7 @@ show_message(
 )
 
 # Run practice trials
-all_rows = run_block("practice", practice_block, task, "practice", 0)
+all_rows = run_block("practice", practice_block, task, "N25", 0)
 # Ending message
 show_message(
     "Practice Complete",
@@ -344,16 +330,14 @@ show_message(
 # EXPERIMENT BLOCKS (2 blocks, order counterbalanced)
 # ---------------------------------------------
 
-for position, (task, proportion) in enumerate(conditions, start=1):
-    show_instructions(task, "Respond as quickly and accurately as possible.")
-
+for position, proportion in enumerate(proportion_order, start=1):
     trials = build_block(stimulus_pool, task, proportion)
     all_rows.extend(run_block("main", trials, task, proportion, position))
 
-    if position < len(conditions):
+    if position < len(proportion_order):
         show_message(
             "Break",
-            f"Block {position} of {len(conditions)} complete.\n\n"
+            f"Block {position} of {len(proportion_order)} complete.\n\n"
             "Take a short break.\n\n"
             "Press SPACE when you are ready to continue."
         )
