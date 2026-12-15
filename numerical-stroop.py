@@ -213,9 +213,9 @@ def run_block(block_name, trials, task, proportion, position):
     # proportion: neutral proportion of the block (saved in the data)
     # position: position of the block in the counterbalanced order (saved in the data)  
     rows = []
-    trials = trials[:6] # TESTING ONLY: remove for the real experiment.
     for trial_number, trial in enumerate(trials, start=1):
         stimulus_screen = make_stimulus_screen(trial)
+        stimulus_screen.preload()
         fixcross_screen.present()
         exp.clock.wait(config.INITIAL_FIXATION_DURATION_MS)
 
@@ -254,7 +254,7 @@ def run_block(block_name, trials, task, proportion, position):
             )
 
             feedback.present()
-            exp.clock.wait(500)
+            exp.clock.wait(config.FEEDBACK_DURATION_MS)
 
         # empty screen after response or timeout
         blank_screen.present()
