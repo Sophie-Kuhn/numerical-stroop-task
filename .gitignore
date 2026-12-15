@@ -157,3 +157,8 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 .idea/
 __pycache__/
+
+# Experiment output
+data/
+events/
+results.csv
