@@ -1,0 +1,53 @@
+#Expyriment 1.0.1 (Python 3.13.15), .xpe-file, coding: UTF-8
+#date: Tue Dec 15 2026 16:16:26
+#sha1: 69c464
+#modules: config.py (20ef85)
+#display: size=(800, 600), window_mode=False, opengl=2
+#os: uname_result(system='Darwin', node='macbook-air-5.home', release='25.6.0', version='Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:20 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8142', machine='arm64')
+Time,Type,Event,Value,Detail,Detail2
+11114,design,log,
+#design: #exp: numerical-stroop
+#design: #dvn: subject_id,position,task,proportion,phase,trial,left_number,right_number,left_font_size,right_font_size,congruency,numerical_distance,physical_distance,response,correct_response,correct,response_time_ms
+#design: block_cnt,block_id,trial_cnt,trial_id
+11115,design,logged,
+11115,Experiment,started
+11151,Stimulus,presented,4
+19472,Keyboard,received,32,wait
+19513,Stimulus,presented,5
+20502,Keyboard,received,32,wait
+20518,Stimulus,presented,1
+21038,Stimulus,presented,6
+21710,Keyboard,received,102,wait
+21714,Stimulus,presented,9
+22231,Stimulus,presented,2
+22547,Stimulus,presented,1
+23064,Stimulus,presented,10
+23611,Keyboard,received,106,wait
+23630,Stimulus,presented,13
+24147,Stimulus,presented,2
+24464,Stimulus,presented,1
+24981,Stimulus,presented,14
+25518,Keyboard,received,106,wait
+25530,Stimulus,presented,17
+26048,Stimulus,presented,2
+26364,Stimulus,presented,1
+26881,Stimulus,presented,18
+27493,Keyboard,received,106,wait
+27497,Stimulus,presented,21
+28014,Stimulus,presented,2
+28331,Stimulus,presented,1
+28848,Stimulus,presented,22
+29349,Keyboard,received,106,wait
+29364,Stimulus,presented,25
+29881,Stimulus,presented,2
+30197,Stimulus,presented,1
+30714,Stimulus,presented,26
+31172,Keyboard,received,102,wait
+31180,Stimulus,presented,29
+31698,Stimulus,presented,2
+32014,Stimulus,presented,30
+34265,Keyboard,received,32,wait
+34270,stderr,received,'Traceback (most recent call last):'
+34272,stderr,received,'  File "/Users/sophiekuhn/Documents/Sciences Cognitives/Cours programmation/numerical-stroop-task/numerical-stroop.py", line 334, in <module>\n    show_instructions(task, "Respond as quickly and accurately as possible.")\n    ^^^^^^^^^^^^^^^^^'
+34272,stderr,received,"NameError: name 'show_instructions' is not defined"
+34272,Data,saved
