@@ -68,4 +68,11 @@ Experiment 2: Manipulating the proportion of congruent-to-incongruent trials
        --> potential effect of differential practice because cong. + incong. trials are not equal in experiment 2
        --> neutral trials here = no task conflict and no informational conflict. In contrast, manipulating congruent trials meant manipulating the task conflict (but not informational conflict) --> different expectation 
 
+# Installations
 
+Python 3.13.15. Install the packages:
+
+    pip install -r requirements.txt
+
+Tested with expyriment 1.0.1, pandas 3.0.5 and matplotlib 3.11.1.
+No stimulus files are needed: the digits are drawn by Expyriment.
